@@ -1,0 +1,43 @@
+diff --git a/src/qualisys.cpp b/src/qualisys.cpp
+index 4d52ca9..8373a6d 100644
+--- a/src/qualisys.cpp
++++ b/src/qualisys.cpp
+@@ -28,10 +28,11 @@ namespace libmotioncapture {
+     bool enablePointcloud)
+   {
+     pImpl = new MotionCaptureQualisysImpl;
+-    unsigned short udpPort = 6734;
++    //unsigned short udpPort = 6734;   Changed
+ 
+     // Connecting ...
+-    if (!pImpl->poRTProtocol.Connect((char*)hostname.c_str(), basePort, &udpPort, 1, 19)) {
++    //if (!pImpl->poRTProtocol.Connect((char*)hostname.c_str(), basePort, &udpPort, 1, 19)) {  Changed
++    if (!pImpl->poRTProtocol.Connect((char*)hostname.c_str(), basePort, nullptr, 1, 19)) {
+       std::stringstream sstr;
+       sstr << "Error connecting QTM on address: " << hostname << ":" << basePort;
+       throw std::runtime_error(sstr.str());
+@@ -52,12 +53,20 @@ namespace libmotioncapture {
+     pImpl->poRTProtocol.Read6DOFSettings(dataAvailable);
+ 
+     // Enable UDP streaming of selected component
+-    if (!pImpl->poRTProtocol.StreamFrames(CRTProtocol::RateAllFrames, 0, udpPort, NULL, pImpl->componentType)) {
+-      std::stringstream sstr;
+-      sstr << "Error streaming on port " << udpPort;
+-      throw std::runtime_error(sstr.str());
++   // if (!pImpl->poRTProtocol.StreamFrames(CRTProtocol::RateAllFrames, 0, udpPort, NULL, pImpl->componentType)) {
++     // std::stringstream sstr;
++     // sstr << "Error streaming on port " << udpPort;
++      //throw std::runtime_error(sstr.str());
++    //} changed
++
++    // Enable UDP streaming of selected component
++    if (!pImpl->poRTProtocol.StreamFrames(pImpl->componentType)) {
++      throw std::runtime_error("Error starting QTM TCP streaming");
+     }
+ 
++
++
++      
+     // Getting version
+     char qtmVersion[255];
+     unsigned int major, minor;
