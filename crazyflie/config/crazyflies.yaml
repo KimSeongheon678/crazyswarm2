@@ -2,9 +2,9 @@
 fileversion: 3
 
 robots:
-  cf231:
+  cf_2:
     enabled: true
-    uri: radio://0/80/2M/E7E7E7E7E7
+    uri: radio://0/80/2M/E7E7E7E7E8
     initial_position: [0.0, 0.0, 0.0]
     type: cf21  # see robot_types
     # firmware_params:
@@ -37,7 +37,8 @@ robots:
 robot_types:
   cf21:
     motion_capture:
-      tracking: "librigidbodytracker" # one of "vendor", "librigidbodytracker"
+      enabled: true
+      tracking: "vendor" # one of "vendor", "librigidbodytracker"
       # only if enabled; see motion_capture.yaml
       marker: default_single_marker
       dynamics: default
