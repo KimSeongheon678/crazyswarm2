@@ -96,13 +96,37 @@ all:
         frequency: 10 # Hz
       status:
         frequency: 1 # Hz
-    #custom_topics:
-    #  topic_name1:
-    #    frequency: 10 # Hz
-    #    vars: ["stateEstimateZ.x", "stateEstimateZ.y", "stateEstimateZ.z", "pm.vbat"]
-    #  topic_name2:
-    #    frequency: 1 # Hz
-    #    vars: ["stabilizer.roll", "stabilizer.pitch", "stabilizer.yaw"]
+    custom_topics:
+      thrust:
+        frequency: 1 # Hz
+        vars: ["ctrlMel.cmd_thrust", "pm.vbat","stateEstimate.z","stateEstimate.vz",
+               "stateEstimate.az"]
+      attitude:
+        frequency: 1 # Hz
+        vars: ["stateEstimate.roll", "stateEstimate.pitch", "stateEstimate.yaw"]
+      external_pose:
+        frequency: 1
+        vars: ["locSrv.qx", "locSrv.qy",
+               "locSrv.qz", "locSrv.qw",
+               "locSrvZ.tick"]
+      kalman_covariance:
+         frequency: 10
+         vars: ["kalman.varD0", "kalman.varD1", "kalman.varD2", "kalman.rtFinal"]
+      mellinger_desired:
+         frequency: 50
+         vars: ["ctrlMel.zdx", "ctrlMel.zdy", "ctrlMel.zdz"]
+      mellinger_control:
+         frequency: 50
+         vars: ["ctrlMel.cmd_roll", "ctrlMel.cmd_pitch", "ctrlMel.cmd_yaw",
+                "ctrlMel.r_roll", "ctrlMel.r_pitch", "ctrlMel.r_yaw"]
+      kalman_quaternion:
+         frequency: 50
+         vars: ["kalman.q0", "kalman.q1", "kalman.q2", "kalman.q3"]
+   #   control_mode:
+  #      frequency: 50
+ #       vars: ["ctrltarget.mode_z", "ctrltarget.mode_roll", "ctrltarget.mode_pitch",
+#               "ctrltarget.mode_yaw", "ctrltarget.thrust"]
+
   # firmware parameters for all drones (use robot_types/type_name to set per type, or
   # robots/drone_name to set per drone)
   firmware_params:
@@ -120,6 +144,9 @@ all:
     locSrv:
       extPosStdDev: 1.0e-3
       extQuatStdDev: 0.5e-1
+    ctrlMel:
+      ki_m_xy: 0.0
+      i_range_m_xy: 1.0
     # kalman:
     #   resetEstimation: 1
   # reference frame for on-board state-estimate of all drones (use robot_types/type_name to set per type, or
